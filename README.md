@@ -76,3 +76,13 @@ All routes below start with /api. Use JSON for every mutation, including an empt
 Run `npm test --prefix server` with Atlas connectivity. Supertest creates random test collections in the selected database and drops only those collections when finished. Tests exercise authorization, validation, duplicate emails, password changes, address ownership, product queries, two carts, rollback, simultaneous checkout, order snapshots, status changes and rate limits.
 
 Use `npm audit --prefix server` and `npm audit --prefix client` to check the locked dependencies. Never commit .env, dependencies or built files.
+
+## Single-service hosting
+
+The production Express server serves client/dist, including direct links to React routes. GET /api/ready returns 200 only with an active database connection. GET /api/health reports process and database status.
+
+The optional render.yaml blueprint uses one free Node web service in Singapore. In Render choose New → Blueprint and connect your repository. Review the plan before creating the service. Render generates a separate JWT_SECRET. Enter MONGODB_URI in the hosting dashboard only. Use a dedicated least-privilege database user and a separate database for a public demo. Never expose the local admin password, signing secret or a full .env file to the client. Do not enable public access until previously exposed credentials have been rotated.
+
+A cloud host cannot use a home-IP-only Atlas rule. Review the service's Connect → Outbound ranges. These are shared with other services in that region. Allow only approved addresses in Atlas, never unrestricted access. If the original IP-only policy must remain, leave the app local. After provisioning, check /api/ready, /api/products and a direct /orders visit over HTTPS. A free service can sleep when idle.
+
+For a separate database, run the seed and admin scripts once against that database from a trusted, allowed machine. Do not run bootstrap scripts on every deploy. Remove the bootstrap password from the environment once complete.
