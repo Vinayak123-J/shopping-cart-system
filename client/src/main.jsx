@@ -817,7 +817,7 @@ function Checkout() {
     [review, set] = useState(null),
     [details, save] = useState({ name: user.name });
   const address = user.addresses.find((a) => a._id === key);
-  if (!cart.count) return <Navigate to="/cart" />;
+  if (!cart.count) return <Empty text="Your cart is empty" />;
   return (
     <>
       <h2>{review ? "Review your order" : "Checkout"}</h2>
